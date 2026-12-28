@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { servicos } from '../data/servicos';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Image src={logo} alt={site.name} width={400} />
+      <p>Conserto, manutenção e assistência técnica de geladeiras, freezers e refrigeração comercial em {site.region}. {site.slogan}.</p>
+      <ul class="footer-contact">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
+        <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
+        <li><Icon name="pin" size={18} /> Atendimento em todo {site.region}</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Serviços</h2>
+      <ul class="footer-links">
+        {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Conteúdo</h2>
+      <ul class="footer-links">
+        <li><a href="/#problemas">Defeitos comuns</a></li>
+        <li><a href="/#marcas">Marcas atendidas</a></li>
+        <li><a href="/#duvidas">Dúvidas frequentes</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {site.name}. Todos os direitos reservados.</p>
+    <p>Assistência técnica multimarcas. As marcas citadas pertencem aos seus respectivos fabricantes.</p>
+  </div>
+</footer>

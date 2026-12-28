@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { fotoDoServico } from '../data/fotos';
+import { site, marcas, whatsappUrl } from '../data/site';
+import { servicos } from '../data/servicos';
+import { faqSchema } from '../data/schema';
+import { getCollection } from 'astro:content';
+
+const problemas = [
+  { t: 'Geladeira não gela', d: 'Parou de gelar de vez ou gela só em cima.' },
+  { t: 'Vazando água', d: 'Água por dentro, embaixo das gavetas ou no chão.' },
+  { t: 'Fazendo barulho', d: 'Estalos, zumbido alto ou motor batendo.' },
+  { t: 'Não liga', d: 'Sem luz, sem motor ou painel apagado.' },
+  { t: 'Acumulando gelo', d: 'Gelo no fundo, nas paredes ou no freezer.' },
+  { t: 'Motor não desliga', d: 'Funciona direto e a conta de luz sobe.' },
+  { t: 'Porta não veda', d: 'Borracha solta, rasgada ou ressecada.' },
+  { t: 'Freezer não congela', d: 'Produtos amolecendo ou descongelando.' },
+];
+
+const faq = [
+  {
+    q: 'Vocês consertam geladeira de qualquer marca?',
+    a: `Sim. Atendemos as principais marcas do mercado, como ${marcas.slice(0, 8).join(', ')} e outras.`,
+  },
+  {
+    q: 'Quais regiões vocês atendem?',
+    a: `Atendemos em todo ${site.region}. Mande sua localização pelo WhatsApp para confirmarmos o atendimento na sua cidade.`,
+  },
+  {
+    q: 'O serviço tem garantia?',
+    a: 'Sim. Os serviços da Mago Refrigeração têm garantia.',
+  },
+  {
+    q: 'Vocês atendem comércio?',
+    a: 'Sim. Além de geladeiras residenciais, fazemos a manutenção de freezers de sorveteria, câmaras frias e freezers de açougue, ilhas de congelados e expositores.',
+  },
+  {
+    q: 'Como peço um orçamento?',
+    a: `Chame no WhatsApp ou ligue para ${site.phoneDisplay}. Informe a marca, o modelo e o que está acontecendo, de preferência com uma foto ou um vídeo.`,
+  },
+];
+
+const fotoTopo = fotoDoServico('conserto-de-geladeira');
+const fotoEquipe = fotoDoServico('refrigeracao-para-acougue');
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 3);
+---
+
+<Base
+  title="Conserto de Geladeira em Pernambuco | Mago Refrigeração"
+  description={site.description}
+  schema={[faqSchema(faq)]}
+>
+  <section class="hero hero-home">
+    {
+      fotoTopo && (
+        <Image
+          class="hero-bg"
+          src={fotoTopo.src}
+          alt=""
+          widths={[480, 800, 1080]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      )
+    }
+    <div class="container hero-center">
+      <span class="eyebrow">Assistência técnica em {site.region}</span>
+      <h1>Conserto de geladeira <em>com garantia</em></h1>
+      <p class="hero-lead">Sua geladeira parou de gelar, está vazando ou fazendo barulho? Consertamos geladeiras e freezers de todas as marcas.</p>
+      <CtaButtons />
+      <ul class="hero-badges">
+        <li><Icon name="tool" size={22} /> <span>Serviço especializado</span></li>
+        <li><Icon name="shield" size={22} /> <span>Garantia nos serviços</span></li>
+        <li><Icon name="bolt" size={22} /> <span>Atendimento rápido</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Diferenciais">
+    <div class="container trust-grid">
+      <div class="trust-item"><Icon name="fridge" size={34} /><div><strong>Geladeiras</strong><span>Frost free, duplex, inverse, side by side</span></div></div>
+      <div class="trust-item"><Icon name="snow" size={34} /><div><strong>Freezers</strong><span>De casa, sorveteria e açougue</span></div></div>
+      <div class="trust-item"><Icon name="shield" size={34} /><div><strong>Garantia</strong><span>Nos serviços realizados</span></div></div>
+      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>{site.region}</strong><span>Atendimento em todo o estado</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="problemas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Defeitos comuns</span>
+        <h2>Qual é o problema da sua geladeira?</h2>
+        <p>Toque no defeito e fale direto com a gente pelo WhatsApp.</p>
+      </div>
+      <div class="problems">
+        {
+          problemas.map((p) => (
+            <a
+              class="problem"
+              href={whatsappUrl(`Olá! Vim pelo site da ${site.name}. Problema: ${p.t.toLowerCase()}.`)}
+              target="_blank"
+              rel="noopener"
+            >
+              <strong>{p.t}</strong>
+              <span>{p.d}</span>
+              <span class="problem-cta"><Icon name="whatsapp" size={18} /> Pedir orçamento</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Conserto e manutenção para casa e comércio</h2>
+        <p>Da geladeira da sua cozinha à câmara fria do seu açougue: cuidamos de toda a parte de refrigeração.</p>
+      </div>
+      <div class="services-grid">
+        {servicos.map((s) => <ServiceCard servico={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do chamado à geladeira funcionando</h2>
+        <p>Simples e direto, tudo combinado pelo WhatsApp.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <h3>Chame no WhatsApp ou ligue</h3>
+          <p>Diga a marca, o modelo e o que está acontecendo. Se puder, mande uma foto ou um vídeo.</p>
+        </div>
+        <div class="step-card">
+          <h3>O técnico avalia o defeito</h3>
+          <p>Fazemos o diagnóstico, explicamos a causa do problema e passamos o orçamento do conserto.</p>
+        </div>
+        <div class="step-card">
+          <h3>Conserto com garantia</h3>
+          <p>Fazemos o reparo, testamos o equipamento funcionando e o serviço sai com garantia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      {
+        fotoEquipe && (
+          <div class="about-photo">
+            <Image src={fotoEquipe.src} alt={fotoEquipe.alt} widths={[400, 600, 800]} sizes="(max-width: 900px) 100vw, 460px" />
+          </div>
+        )
+      }
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">Por que a {site.name}</span>
+          <h2>{site.slogan}</h2>
+          <p>Equipe uniformizada e equipada para atender da geladeira residencial à refrigeração do seu comércio.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <Icon name="tool" size={30} />
+            <div><h3>Serviço especializado</h3><p>Técnicos de refrigeração com as ferramentas certas para cada tipo de equipamento.</p></div>
+          </div>
+          <div class="feature">
+            <Icon name="shield" size={30} />
+            <div><h3>Garantia nos serviços</h3><p>O conserto sai com garantia, para você ficar tranquilo depois do atendimento.</p></div>
+          </div>
+          <div class="feature">
+            <Icon name="bolt" size={30} />
+            <div><h3>Atendimento rápido</h3><p>Geladeira parada não pode esperar. Chame no WhatsApp e agilizamos o seu atendimento.</p></div>
+          </div>
+          <div class="feature">
+            <Icon name="check" size={30} />
+            <div><h3>Todas as marcas</h3><p>Geladeiras e freezers nacionais e importados, de uso doméstico e comercial.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="marcas">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Marcas atendidas</span>
+        <h2>Consertamos todas as marcas</h2>
+        <p>Assistência técnica multimarcas para geladeiras, freezers e equipamentos de refrigeração.</p>
+      </div>
+      <ul class="brands">
+        {marcas.map((m) => <li>{m}</li>)}
+        <li class="brands-more">e outras</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <section class="section" id="areas">
+    <div class="container area-box">
+      <div>
+        <span class="eyebrow">Área de atendimento</span>
+        <h2>Atendemos em todo {site.region}</h2>
+        <p>Vamos até a sua casa ou o seu comércio. Mande sua localização pelo WhatsApp e confirmamos o atendimento na sua cidade.</p>
+      </div>
+      <a class="btn btn-wa btn-lg" href={whatsappUrl(`Olá! Vim pelo site da ${site.name}. Vocês atendem na minha cidade?`)} target="_blank" rel="noopener">
+        <Icon name="pin" size={22} /> Consultar minha cidade
+      </a>
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="section section-soft">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Blog</span>
+            <h2>Dicas de refrigeração</h2>
+          </div>
+          <div class="posts">
+            {posts.map((p) => (
+              <a class="post-card" href={`/blog/${p.id}/`}>
+                <time datetime={p.data.data.toISOString()}>{p.data.data.toLocaleDateString('pt-BR')}</time>
+                <h3>{p.data.titulo}</h3>
+                <p>{p.data.descricao}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="duvidas">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Precisa consertar sua geladeira?" />
+</Base>

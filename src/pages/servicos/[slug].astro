@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import Gallery from '../../components/Gallery.astro';
+import { Image } from 'astro:assets';
+import { fotoDoServico } from '../../data/fotos';
+import { site, marcas } from '../../data/site';
+import { servicos, type Servico } from '../../data/servicos';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return servicos.map((servico) => ({ params: { slug: servico.slug }, props: { servico } }));
+}
+
+interface Props {
+  servico: Servico;
+}
+
+const { servico } = Astro.props;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos/' },
+  { name: servico.nome, path: `/servicos/${servico.slug}/` },
+];
+const faq = [
+  ...servico.faq,
+  {
+    q: 'Como peço um orçamento?',
+    a: `Chame no WhatsApp ou ligue para ${site.phoneDisplay}. Informe a marca, o modelo e o que está acontecendo, de preferência com foto ou vídeo.`,
+  },
+];
+const foto = fotoDoServico(servico.slug);
+const outros = servicos.filter((s) => s.slug !== servico.slug);
+const msg = `Olá! Vim pelo site da ${site.name} e preciso de um orçamento: ${servico.nome.toLowerCase()}.`;
+const title = servico.keyword.includes('Pernambuco')
+  ? `${servico.keyword} | ${site.name}`
+  : `${servico.nome} em Pernambuco | ${site.name}`;
+---
+
+<Base title={title} description={servico.metaDescription} schema={[serviceSchema(servico), faqSchema(faq), breadcrumbSchema(crumbs)]}>
+  <section class="hero page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Assistência técnica em {site.region}</span>
+      <h1>{servico.keyword}</h1>
+      <p class="hero-lead">{servico.resumo} Serviço com garantia e orçamento pelo WhatsApp.</p>
+      <CtaButtons message={msg} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        {servico.intro.map((p) => <p>{p}</p>)}
+
+        {
+          foto && (
+            <figure class="service-figure">
+              <Image src={foto.src} alt={foto.alt} widths={[480, 800, 1100]} sizes="(max-width: 960px) 100vw, 760px" />
+            </figure>
+          )
+        }
+
+        <h2>Quando chamar a assistência</h2>
+        <ul>{servico.sinais.map((s) => <li>{s}</li>)}</ul>
+
+        <h2>Como funciona o atendimento</h2>
+        <ol>{servico.comoFazemos.map((s) => <li>{s}</li>)}</ol>
+
+        <h2>Por que chamar a {site.name}</h2>
+        <ul>
+          <li>Técnicos especializados em refrigeração</li>
+          <li>Garantia nos serviços</li>
+          <li>Atendimento rápido em todo {site.region}</li>
+          <li>Todas as marcas: {marcas.slice(0, 7).join(', ')} e outras</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Peça seu orçamento</h2>
+          <p>Fale agora com a {site.name} e conte o que está acontecendo com {servico.equipamento}.</p>
+          <CtaButtons message={msg} size="md" />
+        </div>
+        <div class="side-list">
+          <h2>Outros serviços</h2>
+          <ul>
+            {outros.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+            <li><a href="/servicos/"><strong>Ver todos <Icon name="arrow" size={14} /></strong></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Mais serviços</span>
+        <h2>Também atendemos</h2>
+      </div>
+      <Gallery limit={4} exclude={servico.slug} />
+    </div>
+  </section>
+
+  <CtaBand message={msg} />
+</Base>
