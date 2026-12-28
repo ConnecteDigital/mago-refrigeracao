@@ -2,6 +2,8 @@
   --navy-950: #0a0a0a;
   --navy-900: #151515;
   --yellow: #ffd400;
+  --red: #d61f1f;
+  --red-hover: #b81616;
   --yellow-deep: #f2b900;
   --cyan-300: #ffd400;
   --wa: #128c4a;
@@ -80,10 +82,8 @@ p { margin: 0 0 1em; }
 .btn-lg { padding: 18px 28px; font-size: 1.25rem; }
 .btn-wa { background: var(--wa); color: #fff; box-shadow: 0 10px 24px -10px rgba(18, 140, 74, .8); }
 .btn-wa:hover { background: var(--wa-hover); }
-.btn-call { background: var(--navy-950); color: #fff; border-color: var(--navy-950); }
-.btn-call:hover { background: #2a2a2a; }
-.hero .btn-call, .side-card .btn-call { background: var(--yellow); color: #111; border-color: var(--yellow); }
-.hero .btn-call:hover, .side-card .btn-call:hover { background: var(--yellow-deep); }
+.btn-call { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 10px 24px -10px rgba(214, 31, 31, .8); }
+.btn-call:hover { background: var(--red-hover); border-color: var(--red-hover); }
 .cta-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* header */
@@ -283,7 +283,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 12px 30px -8px rgba(18, 140, 74, .9);
 }
 .float-wa span, .float-call span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.float-call { display: none; width: 52px; height: 52px; border-radius: 50%; background: var(--yellow); color: #111; box-shadow: var(--shadow); }
+.float-call { display: none; width: 52px; height: 52px; border-radius: 50%; background: var(--red); color: #fff; box-shadow: var(--shadow); }
 @media (max-width: 700px) {
   .float-cta { left: 12px; right: 12px; bottom: 12px; }
   .float-wa, .float-call { flex: 1; height: 54px; border-radius: 999px; gap: 8px; font: 700 1.1rem/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
@@ -371,7 +371,7 @@ body:has(.nav-mobile[open]) .float-cta { display: none; }
 
 /* topo da home: foto de fundo escurecida e conteúdo centralizado */
 .hero-home { isolation: isolate; min-height: min(88vh, 760px); display: flex; align-items: center; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; z-index: -2; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; z-index: -2; }
 .hero-home::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background:

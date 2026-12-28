@@ -7,6 +7,7 @@ import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import { Image } from 'astro:assets';
 import { fotoDoServico } from '../data/fotos';
+import fotoTopo from '../assets/topo.jpg';
 import { site, marcas, whatsappUrl } from '../data/site';
 import { servicos } from '../data/servicos';
 import { faqSchema } from '../data/schema';
@@ -46,8 +47,7 @@ const faq = [
   },
 ];
 
-const fotoTopo = fotoDoServico('conserto-de-geladeira');
-const fotoEquipe = fotoDoServico('refrigeracao-para-acougue');
+const fotoEquipe = fotoDoServico('conserto-de-geladeira');
 
 const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
@@ -60,19 +60,15 @@ const posts = (await getCollection('blog'))
   schema={[faqSchema(faq)]}
 >
   <section class="hero hero-home">
-    {
-      fotoTopo && (
-        <Image
-          class="hero-bg"
-          src={fotoTopo.src}
-          alt=""
-          widths={[480, 800, 1080]}
-          sizes="100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      )
-    }
+    <Image
+      class="hero-bg"
+      src={fotoTopo}
+      alt=""
+      widths={[480, 800, 1080]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
     <div class="container hero-center">
       <span class="eyebrow">Assistência técnica em {site.region}</span>
       <h1>Conserto de geladeira <em>com garantia</em></h1>
