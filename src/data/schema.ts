@@ -16,13 +16,14 @@ export function localBusinessSchema() {
     telephone: `+${site.phoneDigits}`,
     description: site.description,
     priceRange: '$$',
-    // Atendimento no local do cliente: só o estado, sem endereço completo
+    // Atendimento no local do cliente: só a cidade, sem endereço completo
     address: {
       '@type': 'PostalAddress',
+      addressLocality: site.city,
       addressRegion: site.state,
       addressCountry: 'BR',
     },
-    areaServed: { '@type': 'State', name: site.region },
+    areaServed: { '@type': 'City', name: site.city },
   };
 }
 
@@ -59,6 +60,6 @@ export function serviceSchema(s: Servico) {
     serviceType: s.keyword,
     description: s.metaDescription,
     provider: { '@id': businessId },
-    areaServed: { '@type': 'State', name: site.region },
+    areaServed: { '@type': 'City', name: site.city },
   };
 }

@@ -30,8 +30,8 @@ const faq = [
     a: `Sim. Atendemos as principais marcas do mercado, como ${marcas.slice(0, 8).join(', ')} e outras.`,
   },
   {
-    q: 'Quais regiões vocês atendem?',
-    a: `Atendemos em todo ${site.region}. Mande sua localização pelo WhatsApp para confirmarmos o atendimento na sua cidade.`,
+    q: 'Vocês atendem em todo o Recife?',
+    a: `Atendemos em todo o ${site.city}. Mande sua localização pelo WhatsApp para confirmarmos o atendimento no seu bairro.`,
   },
   {
     q: 'O serviço tem garantia?',
@@ -55,7 +55,7 @@ const posts = (await getCollection('blog'))
 ---
 
 <Base
-  title="Conserto de Geladeira em Pernambuco | Mago Refrigeração"
+  title="Conserto de Geladeira em Recife | Mago Refrigeração"
   description={site.description}
   schema={[faqSchema(faq)]}
 >
@@ -70,7 +70,7 @@ const posts = (await getCollection('blog'))
       fetchpriority="high"
     />
     <div class="container hero-center">
-      <span class="eyebrow">Assistência técnica em {site.region}</span>
+      <span class="eyebrow">Assistência técnica em {site.city}</span>
       <h1>Conserto de geladeira <em>com garantia</em></h1>
       <p class="hero-lead">Sua geladeira parou de gelar, está vazando ou fazendo barulho? Consertamos geladeiras e freezers de todas as marcas.</p>
       <CtaButtons />
@@ -87,7 +87,7 @@ const posts = (await getCollection('blog'))
       <div class="trust-item"><Icon name="fridge" size={34} /><div><strong>Geladeiras</strong><span>Frost free, duplex, inverse, side by side</span></div></div>
       <div class="trust-item"><Icon name="snow" size={34} /><div><strong>Freezers</strong><span>De casa, sorveteria e açougue</span></div></div>
       <div class="trust-item"><Icon name="shield" size={34} /><div><strong>Garantia</strong><span>Nos serviços realizados</span></div></div>
-      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>{site.region}</strong><span>Atendimento em todo o estado</span></div></div>
+      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>{site.city}</strong><span>Atendimento em toda a cidade</span></div></div>
     </div>
   </section>
 
@@ -211,11 +211,11 @@ const posts = (await getCollection('blog'))
     <div class="container area-box">
       <div>
         <span class="eyebrow">Área de atendimento</span>
-        <h2>Atendemos em todo {site.region}</h2>
-        <p>Vamos até a sua casa ou o seu comércio. Mande sua localização pelo WhatsApp e confirmamos o atendimento na sua cidade.</p>
+        <h2>Atendemos em todo o {site.city}</h2>
+        <p>Vamos até a sua casa ou o seu comércio. Mande sua localização pelo WhatsApp e confirmamos o atendimento no seu bairro.</p>
       </div>
-      <a class="btn btn-wa btn-lg" href={whatsappUrl(`Olá! Vim pelo site da ${site.name}. Vocês atendem na minha cidade?`)} target="_blank" rel="noopener">
-        <Icon name="pin" size={22} /> Consultar minha cidade
+      <a class="btn btn-wa btn-lg" href={whatsappUrl(`Olá! Vim pelo site da ${site.name}. Vocês atendem no meu bairro?`)} target="_blank" rel="noopener">
+        <Icon name="pin" size={22} /> Consultar meu bairro
       </a>
     </div>
   </section>

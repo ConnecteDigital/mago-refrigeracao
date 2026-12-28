@@ -25,10 +25,10 @@ export const servicos: Servico[] = [
   {
     slug: 'conserto-de-geladeira',
     nome: 'Conserto de Geladeira',
-    keyword: 'Conserto de geladeira em Pernambuco',
+    keyword: 'Conserto de geladeira em Recife',
     resumo: 'Geladeira que não gela, vaza água, faz barulho ou não liga: diagnóstico e conserto de todas as marcas.',
     metaDescription:
-      'Conserto de geladeira em Pernambuco: não gela, vazando água, fazendo barulho ou sem ligar. Frost free, duplex, inverse e side by side. Serviço com garantia. Chame no WhatsApp.',
+      'Conserto de geladeira em Recife: não gela, vazando água, fazendo barulho ou sem ligar. Frost free, duplex, inverse e side by side. Serviço com garantia. Chame no WhatsApp.',
     icon: 'fridge',
     equipamento: 'sua geladeira',
     intro: [
@@ -71,7 +71,7 @@ export const servicos: Servico[] = [
     keyword: 'Conserto de freezer horizontal e vertical',
     resumo: 'Freezer horizontal ou vertical que não congela, acumula gelo ou desarma: conserto para casa e comércio.',
     metaDescription:
-      'Conserto de freezer horizontal e vertical em Pernambuco. Freezer não congela, acumula gelo ou não liga? Assistência técnica com garantia para casa e comércio. Chame no WhatsApp.',
+      'Conserto de freezer horizontal e vertical em Recife. Freezer não congela, acumula gelo ou não liga? Assistência técnica com garantia para casa e comércio. Chame no WhatsApp.',
     icon: 'freezer',
     equipamento: 'seu freezer',
     intro: [
@@ -113,7 +113,7 @@ export const servicos: Servico[] = [
     keyword: 'Conserto de freezer de sorveteria',
     resumo: 'Manutenção de freezers expositores, conservadoras de sorvete e açaí e expositores verticais.',
     metaDescription:
-      'Conserto e manutenção de freezer de sorveteria em Pernambuco: expositor de sorvete, conservadora de açaí e freezer vertical. Evite perder mercadoria. Serviço com garantia.',
+      'Conserto e manutenção de freezer de sorveteria em Recife: expositor de sorvete, conservadora de açaí e freezer vertical. Evite perder mercadoria. Serviço com garantia.',
     icon: 'cone',
     equipamento: 'o freezer da sua sorveteria',
     intro: [
@@ -155,7 +155,7 @@ export const servicos: Servico[] = [
     keyword: 'Manutenção de câmara fria e freezer de açougue',
     resumo: 'Câmaras frias, balcões expositores e freezers de açougue com manutenção corretiva e preventiva.',
     metaDescription:
-      'Manutenção de câmara fria, balcão expositor e freezer de açougue em Pernambuco. Evaporador, unidade condensadora, degelo e gás. Serviço com garantia. Chame no WhatsApp.',
+      'Manutenção de câmara fria, balcão expositor e freezer de açougue em Recife. Evaporador, unidade condensadora, degelo e gás. Serviço com garantia. Chame no WhatsApp.',
     icon: 'fan',
     equipamento: 'a refrigeração do seu açougue',
     intro: [
@@ -198,7 +198,7 @@ export const servicos: Servico[] = [
     keyword: 'Conserto de ilha de congelados e expositor refrigerado',
     resumo: 'Ilhas de congelados, balcões e expositores de mercados, padarias e conveniências funcionando de novo.',
     metaDescription:
-      'Conserto de ilha de congelados, balcão e expositor refrigerado em Pernambuco, para mercados, padarias e conveniências. Assistência técnica com garantia. Chame no WhatsApp.',
+      'Conserto de ilha de congelados, balcão e expositor refrigerado em Recife, para mercados, padarias e conveniências. Assistência técnica com garantia. Chame no WhatsApp.',
     icon: 'island',
     equipamento: 'sua ilha ou expositor',
     intro: [

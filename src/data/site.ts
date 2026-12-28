@@ -8,14 +8,14 @@ export const site = {
   // Trocar pelo domínio definitivo (também em astro.config.mjs e public/robots.txt)
   url: 'https://magorefrigeracao.com.br',
   state: 'PE',
-  region: 'Pernambuco',
+  city: 'Recife',
   phoneDigits: PHONE_DIGITS,
   // Exibição: (81) 90000-0000
   phoneDisplay: `(${PHONE_DIGITS.slice(2, 4)}) ${PHONE_DIGITS.slice(4, 9)}-${PHONE_DIGITS.slice(9)}`,
   tel: `tel:+${PHONE_DIGITS}`,
   slogan: 'Qualidade, Garantia e Confiança',
   description:
-    'Conserto de geladeira em Pernambuco. Assistência técnica e manutenção de geladeiras, freezers, ilhas e refrigeração comercial para sorveterias e açougues. Serviço com garantia. Peça seu orçamento pelo WhatsApp.',
+    'Conserto de geladeira em Recife. Assistência técnica e manutenção de geladeiras, freezers, ilhas e refrigeração comercial para sorveterias e açougues. Serviço com garantia. Peça seu orçamento pelo WhatsApp.',
 };
 
 // Marcas que aparecem no material da empresa

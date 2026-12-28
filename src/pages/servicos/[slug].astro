@@ -36,16 +36,16 @@ const faq = [
 const foto = fotoDoServico(servico.slug);
 const outros = servicos.filter((s) => s.slug !== servico.slug);
 const msg = `Olá! Vim pelo site da ${site.name} e preciso de um orçamento: ${servico.nome.toLowerCase()}.`;
-const title = servico.keyword.includes('Pernambuco')
+const title = servico.keyword.includes('Recife')
   ? `${servico.keyword} | ${site.name}`
-  : `${servico.nome} em Pernambuco | ${site.name}`;
+  : `${servico.nome} em Recife | ${site.name}`;
 ---
 
 <Base title={title} description={servico.metaDescription} schema={[serviceSchema(servico), faqSchema(faq), breadcrumbSchema(crumbs)]}>
   <section class="hero page-hero">
     <div class="container">
       <Breadcrumbs items={crumbs} />
-      <span class="eyebrow">Assistência técnica em {site.region}</span>
+      <span class="eyebrow">Assistência técnica em {site.city}</span>
       <h1>{servico.keyword}</h1>
       <p class="hero-lead">{servico.resumo} Serviço com garantia e orçamento pelo WhatsApp.</p>
       <CtaButtons message={msg} />
@@ -75,7 +75,7 @@ const title = servico.keyword.includes('Pernambuco')
         <ul>
           <li>Técnicos especializados em refrigeração</li>
           <li>Garantia nos serviços</li>
-          <li>Atendimento rápido em todo {site.region}</li>
+          <li>Atendimento rápido em todo o {site.city}</li>
           <li>Todas as marcas: {marcas.slice(0, 7).join(', ')} e outras</li>
         </ul>
 

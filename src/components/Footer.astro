@@ -12,11 +12,11 @@ const year = new Date().getFullYear();
   <div class="container footer-grid">
     <div class="footer-brand">
       <Image src={logo} alt={site.name} width={400} />
-      <p>Conserto, manutenção e assistência técnica de geladeiras, freezers e refrigeração comercial em {site.region}. {site.slogan}.</p>
+      <p>Conserto, manutenção e assistência técnica de geladeiras, freezers e refrigeração comercial em {site.city}. {site.slogan}.</p>
       <ul class="footer-contact">
         <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
         <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
-        <li><Icon name="pin" size={18} /> Atendimento em todo {site.region}</li>
+        <li><Icon name="pin" size={18} /> Atendimento em todo o {site.city}</li>
       </ul>
     </div>
     <div>
